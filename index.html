@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jadual</title>
+  <meta name="description" content="Jadual is a calm, offline-first semester planner: timetable, deadlines, courses and CGPA in one place.">
+  <meta name="theme-color" content="#f4f1e9">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views/today.css">
+  <link rel="stylesheet" href="css/views/timetable.css">
+  <link rel="stylesheet" href="css/views/tasks.css">
+  <link rel="stylesheet" href="css/views/courses.css">
+  <link rel="stylesheet" href="css/views/grades.css">
+  <link rel="stylesheet" href="css/views/settings.css">
+
+  <script>
+    /* Apply the saved theme before first paint so there is no flash. */
+    (function () {
+      try {
+        var t = (JSON.parse(localStorage.getItem('jadual.v1') || '{}').settings || {}).theme || 'auto';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/today" aria-label="Jadual home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3.5 9.5h17M9 9.5v11M14.5 9.5v11" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9.8" y="11.6" width="3.9" height="3.6" rx=".6" fill="var(--pen)"/>
+        </svg>
+        <span>Jadual</span>
+      </a>
+      <p class="term" id="term-label"></p>
+
+      <nav class="nav" aria-label="Main">
+        <a href="#/today" data-route="today"><span>Today</span><kbd>1</kbd></a>
+        <a href="#/timetable" data-route="timetable"><span>Timetable</span><kbd>2</kbd></a>
+        <a href="#/tasks" data-route="tasks"><span>Tasks</span><kbd>3</kbd></a>
+        <a href="#/courses" data-route="courses"><span>Courses</span><kbd>4</kbd></a>
+        <a href="#/grades" data-route="grades"><span>Grades</span><kbd>5</kbd></a>
+        <a href="#/settings" data-route="settings"><span>Settings</span><kbd>6</kbd></a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-primary btn-block" id="quick-add" type="button">New task</button>
+        <p class="hint">Press <kbd>N</kbd> from anywhere</p>
+      </div>
+    </aside>
+
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Tasks view */
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; }
+.toolbar .tabs { flex: 1; min-width: 0; }
+
+.select-inline { display: flex; align-items: center; gap: 8px; padding-bottom: 6px; font-size: 13px; color: var(--ink-3); }
+.select-inline select { width: auto; height: 32px; font-size: 13px; }
+
+.group { margin-top: 30px; }
+.group-title {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.group-title span { font-weight: 400; }
+.group-title.pen { color: var(--pen); border-bottom-color: color-mix(in srgb, var(--pen) 45%, var(--rule)); }

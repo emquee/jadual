@@ -1,0 +1,40 @@
+/* Settings view */
+
+.settings-block {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 36px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.page-settings .page-head + .settings-block { padding-top: 0; }
+.settings-block > header p { margin-top: 6px; max-width: 32ch; font-size: 13.5px; color: var(--ink-3); }
+.settings-block .fields { margin-top: 0; max-width: 560px; }
+.form-actions { margin-top: 18px; }
+.stack { display: grid; justify-items: start; gap: 18px; }
+
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--rule); border-radius: var(--r); background: var(--card); }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { display: block; padding: 6px 16px; border-radius: 4px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+.seg input:checked + span { background: var(--ink); color: var(--paper); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+.danger-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--rule);
+}
+.danger-zone p { margin-top: 2px; font-size: 13.5px; }
+
+.colophon { margin-top: 32px; font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .settings-block { grid-template-columns: 1fr; gap: 16px; }
+}
